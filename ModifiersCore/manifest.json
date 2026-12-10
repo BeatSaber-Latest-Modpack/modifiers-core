@@ -3,9 +3,9 @@
   "id": "ModifiersCore",
   "name": "ModifiersCore",
   "author": "Hermanest",
-  "version": "1.0.0",
+  "version": "1.0.0+modpack.1",
   "description": "A core mod for modifier management",
-  "gameVersion": "1.46.0",
+  "gameVersion": "1.47.0",
   "dependsOn": {
     "BSIPA": "^4.2.2"
   },
