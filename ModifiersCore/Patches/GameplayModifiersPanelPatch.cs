@@ -12,6 +12,10 @@ internal static class GameplayModifiersPanelPatch {
     internal static ModifiersCorePanel CorePanel;
     [HarmonyPatch(typeof(GameplayModifiersPanelController), "Awake"), HarmonyPostfix]
     private static void AwakePostfix(GameplayModifiersPanelController __instance) {
+        //the custom tab is built from the gameplay setup view; other modifier panels (e.g. the multiplayer lobby's) don't have one
+        if (__instance.GetComponentInParent<GameplaySetupViewController>(true) == null) {
+            return;
+        }
         CorePanel = __instance.gameObject.AddComponent<ModifiersCorePanel>();
     }
 
