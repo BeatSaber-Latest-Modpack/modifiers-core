@@ -10,5 +10,5 @@
     "BSIPA": "^4.2.2"
   },
   "loadAfter": [],
-  "features": []
+  "features": {}
 }
