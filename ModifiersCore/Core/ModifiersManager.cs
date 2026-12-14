@@ -139,7 +139,11 @@ public static partial class ModifiersManager {
     }
 
     public static (GameplayModifierToggle, IModifier)[]? Toggles() {
-        return GameplayModifiersPanelPatch.CorePanel?._spawner?.Panels?.Select(p => (p._modifierToggle, p.Modifier))?.ToArray();
+        // Skip toggles Unity already destroyed (the panel they belong to can be gone, e.g. after leaving a menu)
+        return GameplayModifiersPanelPatch.CorePanel?._spawner?.Panels?
+            .Where(p => p != null && p._modifierToggle != null)
+            .Select(p => (p._modifierToggle, p.Modifier))
+            .ToArray();
     }
 
     private static void AddCustomModifierInternal(ICustomModifier modifier, bool checkDependencies) {
